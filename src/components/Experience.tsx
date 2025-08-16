@@ -4,9 +4,15 @@ import { Box, Heading, Text, VStack, StackDivider } from '@chakra-ui/react';
 const Experience = () => {
     const experiences = [
         {
+            company: 'Google',
+            position: 'Cloud Engineer',
+            duration: 'Dec 2024 -  Present',
+            description: 'Working as a Cloud Engineer at Google, focusing on cloud infrastructure, scalability solutions, and modern application deployment practices. Advising on Application Development on big enterprise systems.'
+        },
+        {
             company: 'The Network',
             position: 'Software Engineer',
-            duration: 'Oct 2022 - Present',
+            duration: 'Oct 2022 - Dec 2024',
             description: 'As an adept developer, I engineered RESTful APIs fostering system integration, and crafted a high-performance search bot automating tasks, reducing manual effort by 50% while handling 200K+ queries weekly. Moreover, I standardized and deployed a mission-critical web platform serving 500 users, ensuring systematic processes and seamless user experiences'        },
         {
             company: 'ITBA IEEE Computer Society',

@@ -10,7 +10,7 @@ const EducationTimeline = () => {
             title: 'Master',
             institution: 'Instituto Tecnológico de Buenos Aires (ITBA)',
             degree: 'Master in Software Engineering',
-            duration: '2023 - 2024',
+            duration: '2023 - 2025',
         },
         {
             title: 'Bachelor',

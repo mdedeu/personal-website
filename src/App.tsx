@@ -11,7 +11,7 @@ import {
     StatHelpText,
     Heading,
     Wrap,
-    WrapItem, HStack, Badge, VStack, Stack, Box,
+    WrapItem, Badge, VStack, Box,
 } from "@chakra-ui/react"
 import theme from "./Theme"
 import {MiddleText} from './components/MiddleText';
@@ -19,7 +19,6 @@ import {MiddleText} from './components/MiddleText';
 import {FaGithub, FaLinkedin, FaTwitter} from "react-icons/all";
 import RetroCard from "./components/RetroCard";
 import EducationTimeline from "./components/EducationTimeline";
-import FloatingButton from "./components/FloattingButton";
 import Experience from "./components/Experience";
 
 
@@ -28,7 +27,7 @@ export const App = () => {
     return (
 
         <ChakraProvider theme={theme}>
-            <Flex direction="column" h="90vh" justify="center">
+            <Flex direction="column" height="90vh" justifyContent="center">
                 <Flex direction="column" justify="center" align="center" mx="auto" mt={"20%"}>
                     <MiddleText/>
                 </Flex>
@@ -37,7 +36,7 @@ export const App = () => {
                     <Wrap spacing={{ base:'1em', md:'10em' }} justify="center">
                         <WrapItem>
                             <Stat alignItems="center" w="12rem" >
-                                <StatNumber><Text align="center">3.5 years</Text></StatNumber>
+                                <StatNumber><Text align="center">5 years</Text></StatNumber>
                                 <StatHelpText><Text align="center">Experience</Text></StatHelpText>
                             </Stat>
                         </WrapItem>
@@ -48,7 +47,7 @@ export const App = () => {
                 <Flex mt={{ base:'1rem', md:'2rem'}} m="auto">
                     <ButtonGroup alignItems="center">
                         <Button>
-                            <a href="mailto:mdedeu@itba.edu.ar">
+                            <a href="mailto:dedeumarcos@gmail.com">
                                 Email me
                             </a>
                         </Button>
@@ -62,12 +61,37 @@ export const App = () => {
                 </Flex>
             </Flex>
             <Flex justify={"center"} mt={"5%"} align={"center"} direction={"column"} mx={"20%"}>
+                <Heading size={"3xl"}>Experience</Heading>
+                <Experience/>
+            </Flex>
+            <Flex justify={"center"} mt={"5%"} align={"center"} direction={"column"} mx={"20%"}>
                 <Heading size={"3xl"}>Education</Heading>
                 <EducationTimeline/>
             </Flex>
+           
+
             <Flex justify={"center"} mt={"5%"} align={"center"} direction={"column"} mx={"20%"}>
-                <Heading size={"3xl"}>Experience</Heading>
-                <Experience/>
+                <Heading size={"3xl"}>Articles</Heading>
+                <VStack spacing={6} mt={4} align="stretch">
+                    <Box p={6} borderWidth={1} borderRadius="md" borderColor="gray.600">
+                        <Heading as="h3" size="lg" mb={2}>
+                            <a href="https://open.substack.com/pub/marcosdedeu/p/you-containerized-your-app-now-its" target="_blank" rel="noopener noreferrer" style={{textDecoration: 'underline'}}>
+                                You Containerized Your App, Now It's Time to Orchestrate It
+                            </a>
+                        </Heading>
+                        <Text color="gray.300" mb={2}>Published on Marcos's Substack</Text>
+                        <Text>An in-depth exploration of container orchestration and application development best practices.</Text>
+                    </Box>
+                    <Box p={6} borderWidth={1} borderRadius="md" borderColor="gray.600">
+                        <Heading as="h3" size="lg" mb={2}>
+                            <a href="https://open.substack.com/pub/marcosdedeu/p/docker-explained-finally-understand" target="_blank" rel="noopener noreferrer" style={{textDecoration: 'underline'}}>
+                                Docker Explained: Finally Understand Containers
+                            </a>
+                        </Heading>
+                        <Text color="gray.300" mb={2}>Published on Marcos's Substack</Text>
+                        <Text>A comprehensive guide to understanding Docker and containerization technology.</Text>
+                    </Box>
+                </VStack>
             </Flex>
 
             <Flex justify={"center"} align={"center"} mt={["6%", "10%"]} mx={"20%"}>
@@ -127,6 +151,7 @@ export const App = () => {
 
                 <Badge fontSize='1rem' colorScheme={"cyan"}>Node js</Badge>
                 <Badge fontSize='1rem' colorScheme={"cyan"}>Typescript</Badge>
+                <Badge fontSize='1rem' colorScheme={"cyan"}>GCP</Badge>
                 <Badge fontSize='1rem' colorScheme={"cyan"}>AWS</Badge>
                 <Badge fontSize='1rem' colorScheme={"cyan"}>PostgreSQL</Badge>
                 <Badge fontSize='1rem' colorScheme={"cyan"}>Leadership</Badge>
@@ -164,7 +189,6 @@ export const App = () => {
                     </a>
                 </Flex>
             </Flex>
-            <FloatingButton/>
         </ChakraProvider>
     )
 }
