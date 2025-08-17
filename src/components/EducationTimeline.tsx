@@ -1,9 +1,7 @@
-import React, { useState } from 'react';
-import { Box, Flex, Heading, Text, useColorModeValue, Collapse } from '@chakra-ui/react';
-import { BiCalendarEvent } from 'react-icons/bi';
+import React from 'react';
+import { Box, Flex, Heading, Text, Image, VStack } from '@chakra-ui/react';
 
 const EducationTimeline = () => {
-    const timelineColor = useColorModeValue('gray.200', 'gray.700');
 
     const educationData = [
         {
@@ -27,40 +25,49 @@ const EducationTimeline = () => {
 
     return (
         <Box mt={"5%"}>
-            <Flex direction="column" align={"start"} justify="start">
-                {educationData.map((item, index) => (
-                    <Flex
-                        key={index}
-                        mb={6}
-                        position="relative"
-                        _before={{
-                            content: '""',
-                            position: 'absolute',
-                            top: '0',
-                            bottom: '0',
-                            width: '2px',
-                            backgroundColor: timelineColor,
-                        }}
-                    >
-                        <Box
-                            borderRadius="full"
-                            p={2}
-                            mr={4}
-                            display="flex"
-                            alignItems="center"
-                            justifyContent="center"
-                        >
-                            <BiCalendarEvent size={20} />
+            <VStack spacing={6} align="stretch">
+                {educationData.map((item, index) => {
+                    const logoMap: Record<string, string | undefined> = {
+                        'Instituto Tecnológico de Buenos Aires (ITBA)': '/images/itba.png',
+                        'Instituto Libre de Segunda Enseñanza': '/images/ilse.jpeg',
+                    };
+                    const logoUrl = logoMap[item.institution];
+                    return (
+                        <Box key={index} borderWidth={1} borderRadius="lg" p={6} borderColor="gray.600" bg="gray.800" boxShadow="lg">
+                            <Flex align="start">
+                                {logoUrl && (
+                                    <Box 
+                                        mr={6} 
+                                        minW="80px" 
+                                        h="80px" 
+                                        display="flex" 
+                                        alignItems="center" 
+                                        justifyContent="center"
+                                        bg="white"
+                                        borderRadius="lg"
+                                        p={3}
+                                        boxShadow="md"
+                                    >
+                                        <Image 
+                                            src={logoUrl} 
+                                            alt={`${item.institution} logo`} 
+                                            maxH="70px" 
+                                            maxW="70px" 
+                                            objectFit="contain"
+                                        />
+                                    </Box>
+                                )}
+                                <Box flex={1}>
+                                    <Heading size="xl" mb={2} color="cyan.400">{item.title}</Heading>
+                                    <Text fontSize="lg" fontWeight="semibold" mb={1}>{item.institution}</Text>
+                                    {item.degree && <Text fontSize="md" color="gray.300" mb={2}>{item.degree}</Text>}
+                                    <Text fontSize="sm" color="gray.400">{item.duration}</Text>
+                                </Box>
+                            </Flex>
                         </Box>
-                        <Box>
-                            <Heading size="xl" mb={1}>{item.title}</Heading>
-                            <Text size={"md"}>{item.institution}</Text>
-                            {item.degree && <Text size={"sm"} color={"gray.500"}>{item.degree}</Text>}
-                            <Text>{item.duration}</Text>
-                        </Box>
-                    </Flex>
-                ))}
-            </Flex>
+                    );
+                })}
+            </VStack>
         </Box>
     );
 };

@@ -15,7 +15,7 @@ class MiddleText extends React.Component {
                     </Heading>
                     <Text as="span" fontSize={{base: 'lg', md:'2xl'}} align='center' mx="auto" mt="1em">
                            I'm a
-                            <Text  fontWeight='bold' color='cyan.500'> Sr. Software Engineer</Text> with a robust focus on cloud infrastructure, specialized in crafting scalable and efficient RESTful APIs. I engineer solutions that power seamless, high-performance applications across various platforms.
+                            <Text  fontWeight='bold' color='cyan.500'> Senior Software Engineer</Text> with 5 years of experience specializing in backend systems and cloud infrastructure. Currently working as a Cloud Architect at Google, I design scalable distributed systems and RESTful APIs that handle millions of requests while maintaining high performance and reliability.
                     </Text>
                 </Flex>
         )

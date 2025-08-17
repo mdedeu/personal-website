@@ -14,7 +14,7 @@ export function Navbar(){
             <Link  href="#education" _hover={linkHoverStyle}>
                 <Text fontSize="lg" fontWeight="semibold">Education</Text>
             </Link>
-            <Link   href="mailto:mdedeu@itba.edu.ar"  _hover={linkHoverStyle}>
+            <Link   href="mailto:dedeumarcos@gmail.com"  _hover={linkHoverStyle}>
                 <Text fontSize="lg" fontWeight="semibold">Contact</Text>
             </Link>
         </Flex>

@@ -1,17 +1,20 @@
 import React from "react";
-import {Box, Heading, Stack, Text, Image} from "@chakra-ui/react";
+import {Box, Heading, Stack, Text, Image, Badge, Wrap, Link, HStack} from "@chakra-ui/react";
+import {FaGithub} from "react-icons/fa";
 
 interface RetroCardProps {
     title: string;
     description: string;
     imageUrl: string;
+    githubUrl?: string;
+    techStack?: string[];
 }
 
-const RetroCard = ({ title, description, imageUrl }:RetroCardProps) => {
+const RetroCard = ({ title, description, imageUrl, githubUrl, techStack }:RetroCardProps) => {
     return (
         <Box
             w="sm"
-            h="md"
+            minH="xl"
             borderWidth={1}
             borderRadius="lg"
             overflow="hidden"
@@ -21,15 +24,33 @@ const RetroCard = ({ title, description, imageUrl }:RetroCardProps) => {
                 transition: "all 0.3s ease-in-out",
             }}
             padding={"5%"}
+            display="flex"
+            flexDirection="column"
         >
             <Image src={imageUrl} alt={title} w={"400px"} h={"200px"}/>
 
             <Box p={6}>
                 <Stack spacing={3}>
-                    <Heading color={"cyan.500"} size="xl" fontFamily="'Jersey 10', sans-serif">
-                        {title}
-                    </Heading>
+                    <HStack justify="space-between" align="start">
+                        <Heading color={"cyan.500"} size="xl" fontFamily="'Jersey 10', sans-serif" flex={1}>
+                            {title}
+                        </Heading>
+                        {githubUrl && (
+                            <Link href={githubUrl} target="_blank" rel="noopener noreferrer">
+                                <FaGithub size="1.5em" color="gray.400"/>
+                            </Link>
+                        )}
+                    </HStack>
                     <Text>{description}</Text>
+                    {techStack && (
+                        <Wrap spacing={2}>
+                            {techStack.map((tech, index) => (
+                                <Badge key={index} colorScheme="blue" fontSize="xs">
+                                    {tech}
+                                </Badge>
+                            ))}
+                        </Wrap>
+                    )}
                 </Stack>
             </Box>
         </Box>

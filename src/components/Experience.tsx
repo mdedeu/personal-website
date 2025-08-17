@@ -1,13 +1,13 @@
 import React from 'react';
-import { Box, Heading, Text, VStack, StackDivider } from '@chakra-ui/react';
+import { Box, Heading, Text, VStack, StackDivider, HStack, Image } from '@chakra-ui/react';
 
 const Experience = () => {
     const experiences = [
         {
             company: 'Google',
-            position: 'Cloud Engineer',
+            position: 'Cloud Architect',
             duration: 'Dec 2024 -  Present',
-            description: 'Working as a Cloud Engineer at Google, focusing on cloud infrastructure, scalability solutions, and modern application deployment practices. Advising on Application Development on big enterprise systems.'
+            description: 'Working as a Cloud Architect at Google, designing and implementing enterprise-scale cloud infrastructure solutions for Fortune 500 clients. Improved DORA metrics by 90% through Platform Engineering initiatives, managed API ecosystems scaling from 10s to hundreds of endpoints, and optimized cloud costs by 40% across multi-region deployments. Led architectural decisions for distributed systems serving millions of users while advising development teams on cloud-native application patterns.'
         },
         {
             company: 'The Network',
@@ -31,16 +31,48 @@ const Experience = () => {
     return (
         <Box mt={"2%"}>
             <VStack spacing={6} align="stretch" divider={<StackDivider borderColor="gray.200" />}>
-                {experiences.map((experience, index) => (
-                    <Box key={index}>
-                        <Heading as="h3" size="xl" mb={2}>
-                            {experience.position}
-                        </Heading>
-                        <Text fontWeight="bold">{experience.company}</Text>
-                        <Text color="gray.300">{experience.duration}</Text>
-                        <Text mt={2}>{experience.description}</Text>
-                    </Box>
-                ))}
+                {experiences.map((experience, index) => {
+                    const logoMap: Record<string, string | undefined> = {
+                        'Google': '/images/google.png',
+                        'The Network': '/images/The Network OK logo.jpeg',
+                        'ITBA IEEE Computer Society': '/images/ITBA Computer Society Logo.jpeg',
+                        'Servicios Computables': '/images/servicios_computables_logo.jpeg',
+                    };
+                    const logoUrl = logoMap[experience.company];
+                    return (
+                        <HStack key={index} align="start" spacing={4}>
+                            {logoUrl && (
+                                <Box 
+                                    minW="72px" 
+                                    h="72px" 
+                                    display="flex" 
+                                    alignItems="center" 
+                                    justifyContent="center"
+                                    bg="white"
+                                    borderRadius="lg"
+                                    p={2}
+                                    boxShadow="md"
+                                >
+                                    <Image 
+                                        src={logoUrl} 
+                                        alt={`${experience.company} logo`} 
+                                        maxH="60px" 
+                                        maxW="60px" 
+                                        objectFit="contain"
+                                    />
+                                </Box>
+                            )}
+                            <Box>
+                                <Heading as="h3" size="xl" mb={2}>
+                                    {experience.position}
+                                </Heading>
+                                <Text fontWeight="bold">{experience.company}</Text>
+                                <Text color="gray.300">{experience.duration}</Text>
+                                <Text mt={2}>{experience.description}</Text>
+                            </Box>
+                        </HStack>
+                    );
+                })}
             </VStack>
         </Box>
     );
