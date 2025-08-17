@@ -11,11 +11,12 @@ import {
 } from "@chakra-ui/react"
 import theme from "./Theme"
 import {MiddleText} from './components/MiddleText';
+import LazySection from "./components/LazySection";
 
-import { FaGithub, FaLinkedin, FaTwitter } from "react-icons/fa";
-import RetroCard from "./components/RetroCard";
-import EducationTimeline from "./components/EducationTimeline";
-import Experience from "./components/Experience";
+const RetroCard = React.lazy(() => import("./components/RetroCard"));
+const EducationTimeline = React.lazy(() => import("./components/EducationTimeline"));
+const Experience = React.lazy(() => import("./components/Experience"));
+const SocialIcons = React.lazy(() => import("./components/SocialIcons"));
 
 
 export const App = () => {
@@ -49,24 +50,33 @@ export const App = () => {
                     </Flex>
                 </header>
                 
-                <section id="experience" aria-labelledby="experience-heading">
-                    <Flex justify={"center"} mt={"5%"} align={"center"} direction={"column"} mx={"20%"}>
-                        <Heading id="experience-heading" size={"3xl"} as="h2">Experience</Heading>
-                        <Experience/>
-                    </Flex>
-                </section>
+                <LazySection minHeight={200}>
+                    <section id="experience" aria-labelledby="experience-heading">
+                        <Flex justify={"center"} mt={"5%"} align={"center"} direction={"column"} mx={"20%"}>
+                            <Heading id="experience-heading" size={"3xl"} as="h2">Experience</Heading>
+                            <React.Suspense fallback={null}>
+                                <Experience/>
+                            </React.Suspense>
+                        </Flex>
+                    </section>
+                </LazySection>
                 
-                <section id="education" aria-labelledby="education-heading">
-                    <Flex justify={"center"} mt={"5%"} align={"center"} direction={"column"} mx={"20%"}>
-                        <Heading id="education-heading" size={"3xl"} as="h2">Education</Heading>
-                        <EducationTimeline/>
-                    </Flex>
-                </section>
+                <LazySection minHeight={200}>
+                    <section id="education" aria-labelledby="education-heading">
+                        <Flex justify={"center"} mt={"5%"} align={"center"} direction={"column"} mx={"20%"}>
+                            <Heading id="education-heading" size={"3xl"} as="h2">Education</Heading>
+                            <React.Suspense fallback={null}>
+                                <EducationTimeline/>
+                            </React.Suspense>
+                        </Flex>
+                    </section>
+                </LazySection>
            
 
-                <section id="articles" aria-labelledby="articles-heading">
-                    <Flex justify={"center"} mt={"5%"} align={"center"} direction={"column"} mx={"20%"}>
-                        <Heading id="articles-heading" size={"3xl"} as="h2">Articles</Heading>
+                <LazySection minHeight={200}>
+                    <section id="articles" aria-labelledby="articles-heading">
+                        <Flex justify={"center"} mt={"5%"} align={"center"} direction={"column"} mx={"20%"}>
+                            <Heading id="articles-heading" size={"3xl"} as="h2">Articles</Heading>
                 <VStack spacing={6} mt={4} align="stretch">
                     <Box p={6} borderWidth={1} borderRadius="md" borderColor="gray.600">
                         <Heading as="h3" size="lg" mb={2}>
@@ -84,74 +94,90 @@ export const App = () => {
                         </Heading>
                         <Text>A comprehensive guide to understanding Docker and containerization technology.</Text>
                     </Box>
-                        </VStack>
-                    </Flex>
-                </section>
+                                </VStack>
+                            </Flex>
+                    </section>
+                </LazySection>
 
-                <section id="projects" aria-labelledby="projects-heading">
-                    <Flex justify={"center"} align={"center"} mt={["6%", "10%"]} mx={"20%"}>
-                        <Heading id="projects-heading" size={"3xl"} as="h2">Featured Projects</Heading>
-                    </Flex>
+                <LazySection minHeight={300}>
+                    <section id="projects" aria-labelledby="projects-heading">
+                        <Flex justify={"center"} align={"center"} mt={["6%", "10%"]} mx={"20%"}>
+                            <Heading id="projects-heading" size={"3xl"} as="h2">Featured Projects</Heading>
+                        </Flex>
 
-            <Wrap justify={"center"} mt={"3%"} align={"stretch"} mx={"4%"} spacing={8} padding={"2%"}>
-                <WrapItem>
-                    <RetroCard
+                <Wrap justify={"center"} mt={"3%"} align={"stretch"} mx={"4%"} spacing={8} padding={"2%"}>
+                    <WrapItem>
+                        <React.Suspense fallback={null}>
+                        <RetroCard
                         title="Cryptocurrency P2P Marketplace"
                         description="A full-stack P2P cryptocurrency marketplace enabling secure cash transactions. Built with React, Node.js, PostgreSQL, and integrated with blockchain APIs for real-time crypto pricing."
                         imageUrl="/images/criptuki.png"
                         techStack={["React", "Node.js", "PostgreSQL", "Express.js", "Blockchain APIs"]}
-                    />
-                </WrapItem>
-                <WrapItem>
-                    <RetroCard
+                        />
+                        </React.Suspense>
+                    </WrapItem>
+                    <WrapItem>
+                        <React.Suspense fallback={null}>
+                        <RetroCard
                         title="Custom OS"
                         description="A custom operating system built from scratch for x64 architecture. Features kernel development, memory management, process scheduling, and system calls implementation."
                         imageUrl="/images/os.png"
                         techStack={["C", "Assembly", "x64 Architecture", "Kernel Development", "System Programming"]}
-                    />
-                </WrapItem>
-                <WrapItem>
-                    <RetroCard
+                        />
+                        </React.Suspense>
+                    </WrapItem>
+                    <WrapItem>
+                        <React.Suspense fallback={null}>
+                        <RetroCard
                         title="Social Crowdfunding Platform"
                         description="A comprehensive crowdfunding platform designed for student organizations. Features payment processing, campaign management, social sharing, and analytics dashboard."
                         imageUrl="/images/alumnistarter.png"
                         techStack={["React", "Spring Boot", "PostgreSQL", "Stripe API", "JWT Auth"]}
-                    />
-                </WrapItem>
-                <WrapItem>
-                    <RetroCard
+                        />
+                        </React.Suspense>
+                    </WrapItem>
+                    <WrapItem>
+                        <React.Suspense fallback={null}>
+                        <RetroCard
                         title="SOCKS5 Proxy Server"
                         description="High-performance SOCKS5 proxy server implemented in C following RFC1928 specification. Supports TCP/UDP relay, authentication methods, and connection multiplexing."
                         imageUrl="/images/socks5.png"
                         githubUrl="https://github.com/mdedeu/socks5-proxy"
                         techStack={["C", "Network Programming", "Socket API", "RFC1928", "Multithreading"]}
-                    />
-                </WrapItem>
-                <WrapItem>
-                    <RetroCard
+                        />
+                        </React.Suspense>
+                    </WrapItem>
+                    <WrapItem>
+                        <React.Suspense fallback={null}>
+                        <RetroCard
                         title="Training Mobile & Web App"
                         description="Cross-platform fitness training application with workout tracking, progress analytics, and social features. Synchronized data between mobile and web platforms."
                         imageUrl="/images/entrenapp.png"
                         githubUrl="https://github.com/mdedeu/entrenapp"
                         techStack={["React", "Android Java", "REST APIs", "SQLite", "Firebase"]}
-                    />
-                </WrapItem>
-                <WrapItem>
-                    <RetroCard
+                        />
+                        </React.Suspense>
+                    </WrapItem>
+                    <WrapItem>
+                        <React.Suspense fallback={null}>
+                        <RetroCard
                         title="TreeLang Compiler"
                         description="A domain-specific language and compiler for creating and manipulating tree data structures. Features lexical analysis, parsing, semantic analysis, and code generation."
                         imageUrl="/images/tree.png"
                         githubUrl="https://github.com/mdedeu/treelang"
                         techStack={["Flex", "Bison", "C", "Compiler Design", "Language Theory"]}
-                    />
-                </WrapItem>
-                </Wrap>
-                </section>
+                        />
+                        </React.Suspense>
+                    </WrapItem>
+                    </Wrap>
+                    </section>
+                </LazySection>
 
-                <section id="skills" aria-labelledby="skills-heading">
-                    <Flex justify={"center"} align={"center"} mt={["6%", "10%"]}>
-                        <Heading id="skills-heading" size={"3xl"} as="h2">Skills</Heading>
-                    </Flex>
+                <LazySection minHeight={200}>
+                    <section id="skills" aria-labelledby="skills-heading">
+                        <Flex justify={"center"} align={"center"} mt={["6%", "10%"]}>
+                            <Heading id="skills-heading" size={"3xl"} as="h2">Skills</Heading>
+                        </Flex>
 
             <VStack spacing={8} mt={"3%"} mx={"10%"}>
                 {/* Cloud & Infrastructure */}
@@ -235,13 +261,15 @@ export const App = () => {
                         <Badge fontSize='1rem' colorScheme={"teal"}>Open Source</Badge>
                     </Wrap>
                 </Box>
-                </VStack>
-                </section>
+                        </VStack>
+                    </section>
+                </LazySection>
 
-                <section id="certifications" aria-labelledby="certifications-heading">
-                    <Flex justify={"center"} align={"center"} mt={["6%", "10%"]}>
-                        <Heading id="certifications-heading" size={"3xl"} as="h2">Certifications</Heading>
-                    </Flex>
+                <LazySection minHeight={200}>
+                    <section id="certifications" aria-labelledby="certifications-heading">
+                        <Flex justify={"center"} align={"center"} mt={["6%", "10%"]}>
+                            <Heading id="certifications-heading" size={"3xl"} as="h2">Certifications</Heading>
+                        </Flex>
 
             <Wrap mt={"3%"} justify={"center"} align={"center"} mx={"20%"} spacing={10}>
                 <WrapItem>
@@ -262,22 +290,17 @@ export const App = () => {
                         </VStack>
                     </Box>
                 </WrapItem>
-                </Wrap>
-                </section>
+                        </Wrap>
+                    </section>
+                </LazySection>
                 
                 <footer>
                     <Flex direction="column" gap={8} my={10} justify="center" align="center" mx={"auto"}>
                         <Heading size="md" mx="auto">Connect with me</Heading>
                         <Flex m="auto" gap={8}>
-                            <a href="https://twitter.com/marquitos_eth" target="_blank" rel="noopener noreferrer" aria-label="Follow Marcos on Twitter" title="Twitter" style={{padding: '12px', display: 'inline-flex'}}>
-                                <FaTwitter size="2em"/>
-                            </a>
-                            <a href="https://www.linkedin.com/in/marcosdedeu/" target="_blank" rel="noopener noreferrer" aria-label="Connect with Marcos on LinkedIn" title="LinkedIn" style={{padding: '12px', display: 'inline-flex'}}>
-                                <FaLinkedin size="2em"/>
-                            </a>
-                            <a href="https://github.com/mdedeu" target="_blank" rel="noopener noreferrer" aria-label="Visit Marcos on GitHub" title="GitHub" style={{padding: '12px', display: 'inline-flex'}}>
-                                <FaGithub size="2em"/>
-                            </a>
+                            <React.Suspense fallback={null}>
+                                <SocialIcons />
+                            </React.Suspense>
                         </Flex>
                     </Flex>
                 </footer>

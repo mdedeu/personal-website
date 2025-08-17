@@ -53,14 +53,15 @@ const Experience = () => {
                                     p={2}
                                     boxShadow="md"
                                 >
-                                    <Image 
-                                        src={logoUrl} 
-                                        alt={`${experience.company} logo`} 
+                                    <Image
+                                        src={logoUrl}
+                                        alt={`${experience.company} logo`}
                                         width={60}
                                         height={60}
                                         loading="lazy"
                                         decoding="async"
-                                        style={{ objectFit: 'contain' }}
+                                        sizes="(max-width: 480px) 60px, 60px"
+                                        style={{ objectFit: 'contain', width: '60px', height: '60px' }}
                                     />
                                 </Box>
                             )}
