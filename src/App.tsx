@@ -12,7 +12,7 @@ import {
 import theme from "./Theme"
 import {MiddleText} from './components/MiddleText';
 
-import {FaGithub, FaLinkedin, FaTwitter} from "react-icons/all";
+import { FaGithub, FaLinkedin, FaTwitter } from "react-icons/fa";
 import RetroCard from "./components/RetroCard";
 import EducationTimeline from "./components/EducationTimeline";
 import Experience from "./components/Experience";
@@ -251,20 +251,20 @@ export const App = () => {
 
             <Wrap mt={"3%"} justify={"center"} align={"center"} mx={"20%"} spacing={10}>
                 <WrapItem>
-                    <Box p={6} borderWidth={2} borderRadius="lg" borderColor="blue.400" bg="blue.50" _dark={{bg: "blue.900", borderColor: "blue.300"}}>
+                    <Box p={6} borderWidth={1} borderRadius="lg" borderColor="whiteAlpha.300" bg="whiteAlpha.100">
                         <VStack spacing={5} align="center">
-                            <Heading size="lg" color="blue.600" _dark={{color: "blue.300"}}>Google Cloud Professional</Heading>
-                            <Heading size="md" color="blue.500" _dark={{color: "blue.400"}}>Cloud Architect</Heading>
-                            <Text fontSize="sm" color="gray.600" _dark={{color: "gray.300"}}>Advanced certification for designing and managing Google Cloud solutions</Text>
+                            <Heading size="lg" color="cyan.400">Google Cloud Professional</Heading>
+                            <Heading size="md" color="gray.200">Cloud Architect</Heading>
+                            <Text fontSize="sm" color="gray.300">Advanced certification for designing and managing Google Cloud solutions</Text>
                         </VStack>
                     </Box>
                 </WrapItem>
                 <WrapItem>
-                    <Box p={6} borderWidth={2} borderRadius="lg" borderColor="green.400" bg="green.50" _dark={{bg: "green.900", borderColor: "green.300"}}>
+                    <Box p={6} borderWidth={1} borderRadius="lg" borderColor="whiteAlpha.300" bg="whiteAlpha.100">
                         <VStack spacing={3} align="center">
-                            <Heading size="lg" color="green.600" _dark={{color: "green.300"}}>Google Cloud Associate</Heading>
-                            <Heading size="md" color="green.500" _dark={{color: "green.400"}}>Cloud Engineer</Heading>
-                            <Text fontSize="sm" color="gray.600" _dark={{color: "gray.300"}}>Foundational certification for Google Cloud infrastructure and services</Text>
+                            <Heading size="lg" color="cyan.400">Google Cloud Associate</Heading>
+                            <Heading size="md" color="gray.200">Cloud Engineer</Heading>
+                            <Text fontSize="sm" color="gray.300">Foundational certification for Google Cloud infrastructure and services</Text>
                         </VStack>
                     </Box>
                 </WrapItem>

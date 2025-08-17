@@ -27,7 +27,7 @@ const RetroCard = ({ title, description, imageUrl, githubUrl, techStack }:RetroC
             display="flex"
             flexDirection="column"
         >
-            <Image src={imageUrl} alt={title} w={"400px"} h={"200px"}/>
+            <Image src={imageUrl} alt={title} width={400} height={200} loading="lazy" decoding="async"/>
 
             <Box p={6}>
                 <Stack spacing={3}>

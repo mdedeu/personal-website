@@ -33,27 +33,30 @@ const EducationTimeline = () => {
                     };
                     const logoUrl = logoMap[item.institution];
                     return (
-                        <Box key={index} borderWidth={1} borderRadius="lg" p={6} borderColor="gray.600" bg="gray.800" boxShadow="lg">
-                            <Flex align="start">
+                        <Box key={index} borderWidth={1} borderRadius="lg" p={6} borderColor="whiteAlpha.300" bg="whiteAlpha.100" boxShadow="lg">
+                            <Flex align="center">
                                 {logoUrl && (
                                     <Box 
-                                        mr={6} 
-                                        minW="80px" 
-                                        h="80px" 
+                                        mr={4} 
+                                        w="72px" 
+                                        h="72px" 
                                         display="flex" 
                                         alignItems="center" 
                                         justifyContent="center"
                                         bg="white"
                                         borderRadius="lg"
-                                        p={3}
+                                        p={2}
                                         boxShadow="md"
+                                        overflow="hidden"
                                     >
                                         <Image 
                                             src={logoUrl} 
-                                            alt={`${item.institution} logo`} 
-                                            maxH="70px" 
-                                            maxW="70px" 
+                                            alt={`${item.institution} logo`}
+                                            w="100%"
+                                            h="100%"
                                             objectFit="contain"
+                                            loading="lazy"
+                                            decoding="async"
                                         />
                                     </Box>
                                 )}

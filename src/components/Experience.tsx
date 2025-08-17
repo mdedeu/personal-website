@@ -22,7 +22,7 @@ const Experience = () => {
         },
         {
             company: 'Servicios Computables',
-            position: 'Full Stack Developer',
+            position: 'Software Engineer',
             duration: 'Sep 2020 - Feb 2022',
             description: 'Gained deep insights into the inner workings of a complex system with over 1,000 daily users. Optimized, reviewed, and rewrote over 10 functional modules in a live web app, identifying and resolving critical bugs, resulting in a 40% reduction in user complaints and an enhanced overall user experience.',
         }
@@ -56,9 +56,11 @@ const Experience = () => {
                                     <Image 
                                         src={logoUrl} 
                                         alt={`${experience.company} logo`} 
-                                        maxH="60px" 
-                                        maxW="60px" 
-                                        objectFit="contain"
+                                        width={60}
+                                        height={60}
+                                        loading="lazy"
+                                        decoding="async"
+                                        style={{ objectFit: 'contain' }}
                                     />
                                 </Box>
                             )}

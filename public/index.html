@@ -23,10 +23,12 @@
     <meta name="twitter:description" content="Senior Software Engineer specializing in backend systems and cloud infrastructure. Currently Cloud Architect at Google." />
     <meta name="twitter:creator" content="@marquitos_eth" />
     
-    <!-- Fonts -->
+    <!-- Fonts: preload + non-render-blocking load -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Jersey+10&display=swap" rel="stylesheet">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Jersey+10&display=swap">
+    <link href="https://fonts.googleapis.com/css2?family=Jersey+10&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Jersey+10&display=swap" rel="stylesheet"></noscript>
     
     <!-- Structured Data -->
     <script type="application/ld+json">
