@@ -5,9 +5,9 @@ const Experience = () => {
     const experiences = [
         {
             company: 'Google',
-            position: 'Cloud Architect',
+            position: 'Cloud Engineer',
             duration: 'Dec 2024 -  Present',
-            description: 'Working as a Cloud Architect at Google, designing and implementing enterprise-scale cloud infrastructure solutions for Fortune 500 clients. Improved DORA metrics by 90% through Platform Engineering initiatives, managed API ecosystems scaling from 10s to hundreds of endpoints, and optimized cloud costs by 40% across multi-region deployments. Led architectural decisions for distributed systems serving millions of users while advising development teams on cloud-native application patterns.'
+            description: 'Working as a Cloud Engineer at Google, designing and implementing enterprise-scale cloud infrastructure solutions for Fortune 500 clients. Improved DORA metrics by 90% through Platform Engineering initiatives, managed API ecosystems scaling from 10s to hundreds of endpoints, and optimized cloud costs by 40% across multi-region deployments. Led architectural decisions for distributed systems serving millions of users while advising development teams on cloud-native application patterns.'
         },
         {
             company: 'The Network',
