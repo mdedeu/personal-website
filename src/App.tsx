@@ -37,16 +37,12 @@ export const App = () => {
                     <Text fontSize="lg" fontWeight="bold" color="cyan.400">
                         📍 Remote - Buenos Aires, Argentina
                     </Text>
-                    <ButtonGroup alignItems="center">
-                        <Button>
-                            <a href="mailto:dedeumarcos@gmail.com">
-                                Email me
-                            </a>
+                    <ButtonGroup alignItems="center" spacing={4}>
+                        <Button as="a" href="mailto:dedeumarcos@gmail.com" size="lg" px={6}>
+                            Email me
                         </Button>
-                        <Button colorScheme={"cyan"}>
-                            <a href="/cv.pdf" download="Dedeu_CV.pdf">
-                                Download my CV
-                            </a>
+                        <Button as="a" href="/cv.pdf" download="Dedeu_CV.pdf" colorScheme={"cyan"} size="lg" px={6}>
+                            Download my CV
                         </Button>
                     </ButtonGroup>
                 </VStack>
@@ -55,14 +51,14 @@ export const App = () => {
                 
                 <section id="experience" aria-labelledby="experience-heading">
                     <Flex justify={"center"} mt={"5%"} align={"center"} direction={"column"} mx={"20%"}>
-                        <Heading id="experience-heading" size={"3xl"} as="h1">Experience</Heading>
+                        <Heading id="experience-heading" size={"3xl"} as="h2">Experience</Heading>
                         <Experience/>
                     </Flex>
                 </section>
                 
                 <section id="education" aria-labelledby="education-heading">
                     <Flex justify={"center"} mt={"5%"} align={"center"} direction={"column"} mx={"20%"}>
-                        <Heading id="education-heading" size={"3xl"} as="h1">Education</Heading>
+                        <Heading id="education-heading" size={"3xl"} as="h2">Education</Heading>
                         <EducationTimeline/>
                     </Flex>
                 </section>
@@ -70,7 +66,7 @@ export const App = () => {
 
                 <section id="articles" aria-labelledby="articles-heading">
                     <Flex justify={"center"} mt={"5%"} align={"center"} direction={"column"} mx={"20%"}>
-                        <Heading id="articles-heading" size={"3xl"} as="h1">Articles</Heading>
+                        <Heading id="articles-heading" size={"3xl"} as="h2">Articles</Heading>
                 <VStack spacing={6} mt={4} align="stretch">
                     <Box p={6} borderWidth={1} borderRadius="md" borderColor="gray.600">
                         <Heading as="h3" size="lg" mb={2}>
@@ -78,7 +74,6 @@ export const App = () => {
                                 You Containerized Your App, Now It's Time to Orchestrate It
                             </a>
                         </Heading>
-                        <Text color="gray.300" mb={2}>Published on Marcos's Substack</Text>
                         <Text>An in-depth exploration of container orchestration and application development best practices.</Text>
                     </Box>
                     <Box p={6} borderWidth={1} borderRadius="md" borderColor="gray.600">
@@ -87,7 +82,6 @@ export const App = () => {
                                 Docker Explained: Finally Understand Containers
                             </a>
                         </Heading>
-                        <Text color="gray.300" mb={2}>Published on Marcos's Substack</Text>
                         <Text>A comprehensive guide to understanding Docker and containerization technology.</Text>
                     </Box>
                         </VStack>
@@ -96,7 +90,7 @@ export const App = () => {
 
                 <section id="projects" aria-labelledby="projects-heading">
                     <Flex justify={"center"} align={"center"} mt={["6%", "10%"]} mx={"20%"}>
-                        <Heading id="projects-heading" size={"3xl"} as="h1">Featured Projects</Heading>
+                        <Heading id="projects-heading" size={"3xl"} as="h2">Featured Projects</Heading>
                     </Flex>
 
             <Wrap justify={"center"} mt={"3%"} align={"stretch"} mx={"4%"} spacing={8} padding={"2%"}>
@@ -156,13 +150,13 @@ export const App = () => {
 
                 <section id="skills" aria-labelledby="skills-heading">
                     <Flex justify={"center"} align={"center"} mt={["6%", "10%"]}>
-                        <Heading id="skills-heading" size={"3xl"} as="h1">Skills</Heading>
+                        <Heading id="skills-heading" size={"3xl"} as="h2">Skills</Heading>
                     </Flex>
 
             <VStack spacing={8} mt={"3%"} mx={"10%"}>
                 {/* Cloud & Infrastructure */}
                 <Box w="100%">
-                    <Heading size="lg" mb={4} color="blue.400">Cloud & Infrastructure</Heading>
+                    <Heading as="h3" size="lg" mb={4} color="blue.400">Cloud & Infrastructure</Heading>
                     <Wrap justify="center" spacing={3}>
                         <Badge fontSize='1rem' colorScheme={"blue"} variant="solid">Google Cloud Platform</Badge>
                         <Badge fontSize='1rem' colorScheme={"blue"} variant="solid">AWS</Badge>
@@ -177,7 +171,7 @@ export const App = () => {
 
                 {/* Backend Development */}
                 <Box w="100%">
-                    <Heading size="lg" mb={4} color="green.400">Backend Development</Heading>
+                    <Heading as="h3" size="lg" mb={4} color="green.400">Backend Development</Heading>
                     <Wrap justify="center" spacing={3}>
                         <Badge fontSize='1rem' colorScheme={"green"} variant="solid">Node.js</Badge>
                         <Badge fontSize='1rem' colorScheme={"green"} variant="solid">TypeScript</Badge>
@@ -192,7 +186,7 @@ export const App = () => {
 
                 {/* Databases & Storage */}
                 <Box w="100%">
-                    <Heading size="lg" mb={4} color="purple.400">Databases & Storage</Heading>
+                    <Heading as="h3" size="lg" mb={4} color="purple.400">Databases & Storage</Heading>
                     <Wrap justify="center" spacing={3}>
                         <Badge fontSize='1rem' colorScheme={"purple"} variant="solid">PostgreSQL</Badge>
                         <Badge fontSize='1rem' colorScheme={"purple"}>MongoDB</Badge>
@@ -205,7 +199,7 @@ export const App = () => {
 
                 {/* Monitoring & DevOps */}
                 <Box w="100%">
-                    <Heading size="lg" mb={4} color="orange.400">Monitoring & DevOps</Heading>
+                    <Heading as="h3" size="lg" mb={4} color="orange.400">Monitoring & DevOps</Heading>
                     <Wrap justify="center" spacing={3}>
                         <Badge fontSize='1rem' colorScheme={"orange"}>Grafana</Badge>
                         <Badge fontSize='1rem' colorScheme={"orange"}>Prometheus</Badge>
@@ -218,7 +212,7 @@ export const App = () => {
 
                 {/* AI & Machine Learning */}
                 <Box w="100%">
-                    <Heading size="lg" mb={4} color="pink.400">AI & Machine Learning</Heading>
+                    <Heading as="h3" size="lg" mb={4} color="pink.400">AI & Machine Learning</Heading>
                     <Wrap justify="center" spacing={3}>
                         <Badge fontSize='1rem' colorScheme={"pink"}>Machine Learning</Badge>
                         <Badge fontSize='1rem' colorScheme={"pink"}>Text Embeddings</Badge>
@@ -230,7 +224,7 @@ export const App = () => {
 
                 {/* Leadership & Soft Skills */}
                 <Box w="100%">
-                    <Heading size="lg" mb={4} color="teal.400">Leadership & Soft Skills</Heading>
+                    <Heading as="h3" size="lg" mb={4} color="teal.400">Leadership & Soft Skills</Heading>
                     <Wrap justify="center" spacing={3}>
                         <Badge fontSize='1rem' colorScheme={"teal"}>Technical Leadership</Badge>
                         <Badge fontSize='1rem' colorScheme={"teal"}>Team Management</Badge>
@@ -246,15 +240,15 @@ export const App = () => {
 
                 <section id="certifications" aria-labelledby="certifications-heading">
                     <Flex justify={"center"} align={"center"} mt={["6%", "10%"]}>
-                        <Heading id="certifications-heading" size={"3xl"} as="h1">Certifications</Heading>
+                        <Heading id="certifications-heading" size={"3xl"} as="h2">Certifications</Heading>
                     </Flex>
 
             <Wrap mt={"3%"} justify={"center"} align={"center"} mx={"20%"} spacing={10}>
                 <WrapItem>
                     <Box p={6} borderWidth={1} borderRadius="lg" borderColor="whiteAlpha.300" bg="whiteAlpha.100">
                         <VStack spacing={5} align="center">
-                            <Heading size="lg" color="cyan.400">Google Cloud Professional</Heading>
-                            <Heading size="md" color="gray.200">Cloud Architect</Heading>
+                            <Heading as="h3" size="lg" color="cyan.400">Google Cloud Professional</Heading>
+                            <Heading as="h4" size="md" color="gray.200">Cloud Architect</Heading>
                             <Text fontSize="sm" color="gray.300">Advanced certification for designing and managing Google Cloud solutions</Text>
                         </VStack>
                     </Box>
@@ -262,8 +256,8 @@ export const App = () => {
                 <WrapItem>
                     <Box p={6} borderWidth={1} borderRadius="lg" borderColor="whiteAlpha.300" bg="whiteAlpha.100">
                         <VStack spacing={3} align="center">
-                            <Heading size="lg" color="cyan.400">Google Cloud Associate</Heading>
-                            <Heading size="md" color="gray.200">Cloud Engineer</Heading>
+                            <Heading as="h3" size="lg" color="cyan.400">Google Cloud Associate</Heading>
+                            <Heading as="h4" size="md" color="gray.200">Cloud Engineer</Heading>
                             <Text fontSize="sm" color="gray.300">Foundational certification for Google Cloud infrastructure and services</Text>
                         </VStack>
                     </Box>
@@ -275,13 +269,13 @@ export const App = () => {
                     <Flex direction="column" gap={8} my={10} justify="center" align="center" mx={"auto"}>
                         <Heading size="md" mx="auto">Connect with me</Heading>
                         <Flex m="auto" gap={8}>
-                            <a href="https://twitter.com/marquitos_eth" target="_blank" rel="noopener noreferrer">
+                            <a href="https://twitter.com/marquitos_eth" target="_blank" rel="noopener noreferrer" aria-label="Follow Marcos on Twitter" title="Twitter" style={{padding: '12px', display: 'inline-flex'}}>
                                 <FaTwitter size="2em"/>
                             </a>
-                            <a href="https://www.linkedin.com/in/marcosdedeu/" target="_blank" rel="noopener noreferrer">
+                            <a href="https://www.linkedin.com/in/marcosdedeu/" target="_blank" rel="noopener noreferrer" aria-label="Connect with Marcos on LinkedIn" title="LinkedIn" style={{padding: '12px', display: 'inline-flex'}}>
                                 <FaLinkedin size="2em"/>
                             </a>
-                            <a href="https://github.com/mdedeu" target="_blank" rel="noopener noreferrer">
+                            <a href="https://github.com/mdedeu" target="_blank" rel="noopener noreferrer" aria-label="Visit Marcos on GitHub" title="GitHub" style={{padding: '12px', display: 'inline-flex'}}>
                                 <FaGithub size="2em"/>
                             </a>
                         </Flex>

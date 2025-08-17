@@ -32,11 +32,11 @@ const RetroCard = ({ title, description, imageUrl, githubUrl, techStack }:RetroC
             <Box p={6}>
                 <Stack spacing={3}>
                     <HStack justify="space-between" align="start">
-                        <Heading color={"cyan.500"} size="xl" fontFamily="'Jersey 10', sans-serif" flex={1}>
+                        <Heading as="h3" color={"cyan.500"} size="xl" fontFamily="'Jersey 10', sans-serif" flex={1}>
                             {title}
                         </Heading>
                         {githubUrl && (
-                            <Link href={githubUrl} target="_blank" rel="noopener noreferrer">
+                            <Link href={githubUrl} target="_blank" rel="noopener noreferrer" aria-label={`View ${title} on GitHub`} title="GitHub" style={{padding: '12px', display: 'inline-flex'}}>
                                 <FaGithub size="1.5em" color="gray.400"/>
                             </Link>
                         )}

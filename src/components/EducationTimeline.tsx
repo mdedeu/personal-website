@@ -61,7 +61,7 @@ const EducationTimeline = () => {
                                     </Box>
                                 )}
                                 <Box flex={1}>
-                                    <Heading size="xl" mb={2} color="cyan.400">{item.title}</Heading>
+                                    <Heading as="h3" size="xl" mb={2} color="cyan.400">{item.title}</Heading>
                                     <Text fontSize="lg" fontWeight="semibold" mb={1}>{item.institution}</Text>
                                     {item.degree && <Text fontSize="md" color="gray.300" mb={2}>{item.degree}</Text>}
                                     <Text fontSize="sm" color="gray.400">{item.duration}</Text>

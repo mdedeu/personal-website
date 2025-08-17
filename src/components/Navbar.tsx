@@ -6,15 +6,15 @@ const linkHoverStyle = {
 }
 export function Navbar(){
     return (
-        <Flex alignItems='center'  justify='space-between' gap={{ base:4, md:20 }}  p={4} h="10vh" mx="auto">
-            <Link  href="#experience"
+        <Flex as="nav" aria-label="Primary" alignItems='center'  justify='space-between' gap={{ base:4, md:20 }}  p={4} h="10vh" mx="auto">
+            <Link  href="#experience" px={3} py={2} minW="48px" minH="48px"
                    _hover={linkHoverStyle}>
                 <Text fontSize="lg" fontWeight="semibold">Experience</Text>
             </Link>
-            <Link  href="#education" _hover={linkHoverStyle}>
+            <Link  href="#education" px={3} py={2} minW="48px" minH="48px" _hover={linkHoverStyle}>
                 <Text fontSize="lg" fontWeight="semibold">Education</Text>
             </Link>
-            <Link   href="mailto:dedeumarcos@gmail.com"  _hover={linkHoverStyle}>
+            <Link   href="mailto:dedeumarcos@gmail.com" px={3} py={2} minW="48px" minH="48px"  _hover={linkHoverStyle}>
                 <Text fontSize="lg" fontWeight="semibold">Contact</Text>
             </Link>
         </Flex>
