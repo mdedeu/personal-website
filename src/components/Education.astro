@@ -1,0 +1,45 @@
+---
+import { AWARDS, EDUCATION } from '../data/profile';
+---
+
+<section id="recognition" class="canvas-section">
+  <div class="section-head">
+    <div class="section-title-wrap">
+      <span class="sec-num">05</span>
+      <h2 class="sec-name">Recognition</h2>
+    </div>
+    <span class="crosshair" aria-hidden="true">+</span>
+  </div>
+
+  <div class="ledger">
+    {AWARDS.map((item) => (
+      <div class="ledger-row">
+        <div class="ledger-main">
+          <h3 class="ledger-title">{item.title}</h3>
+          <p class="ledger-sub">{item.detail}</p>
+        </div>
+        <div class="ledger-meta">{item.meta}</div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<section id="education" class="canvas-section">
+  <div class="section-head">
+    <div class="section-title-wrap">
+      <span class="sec-num">06</span>
+      <h2 class="sec-name">Education</h2>
+    </div>
+    <span class="crosshair" aria-hidden="true">+</span>
+  </div>
+
+  <div class="edu-grid">
+    {EDUCATION.map((edu) => (
+      <div class="edu-cell">
+        <div class="edu-dates">{edu.dates}</div>
+        <h3 class="edu-degree">{edu.degree}</h3>
+        <p class="edu-school">{edu.institution}</p>
+      </div>
+    ))}
+  </div>
+</section>

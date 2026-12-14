@@ -1,0 +1,408 @@
+---
+import '../styles/global.css';
+import { PROFILE } from '../data/profile';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Marcos Dedeu',
+  description = PROFILE.summary,
+} = Astro.props;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: PROFILE.name,
+  jobTitle: PROFILE.headline,
+  worksFor: {
+    '@type': 'Organization',
+    name: 'Google',
+  },
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Buenos Aires',
+    addressCountry: 'Argentina',
+  },
+  email: PROFILE.email,
+  url: PROFILE.url,
+  sameAs: [PROFILE.linkedin, PROFILE.github, PROFILE.substack],
+  alumniOf: {
+    '@type': 'CollegeOrUniversity',
+    name: 'Instituto Tecnologico de Buenos Aires (ITBA)',
+  },
+  hasCredential: [
+    {
+      '@type': 'EducationalOccupationalCredential',
+      name: 'Google Cloud Professional Agentic Architect',
+      credentialCategory: 'Professional Certification',
+    },
+    {
+      '@type': 'EducationalOccupationalCredential',
+      name: 'Google Cloud Professional Machine Learning Engineer',
+      credentialCategory: 'Professional Certification',
+    },
+    {
+      '@type': 'EducationalOccupationalCredential',
+      name: 'Google Cloud Professional Cloud Security Engineer',
+      credentialCategory: 'Professional Certification',
+    },
+    {
+      '@type': 'EducationalOccupationalCredential',
+      name: 'Google Cloud Professional Cloud Architect',
+      credentialCategory: 'Professional Certification',
+    },
+  ],
+  knowsAbout: [
+    'Vertex AI',
+    'Gemini',
+    'Google ADK',
+    'OpenAI',
+    'AWS Bedrock',
+    'LangGraph',
+    'LiteLLM',
+    'MCP',
+    'Model Armor',
+    'LLM Evaluation Pipelines',
+    'RAG',
+    'Python',
+    'FastAPI',
+    'TypeScript',
+    'Node.js',
+    'Java',
+    'SQL',
+    'Google Cloud',
+    'AWS (ECS, API Gateway, SNS, SQS)',
+    'Terraform',
+    'Docker',
+    'MongoDB',
+    'Neo4j',
+    'PostgreSQL',
+    'Redis',
+    'MySQL',
+  ],
+};
+
+const navSections = [
+  { id: 'experience', idx: '01', label: 'Experience' },
+  { id: 'projects', idx: '02', label: 'Projects' },
+  { id: 'stack', idx: '03', label: 'Stack' },
+  { id: 'certifications', idx: '04', label: 'Certs' },
+  { id: 'recognition', idx: '05', label: 'Recognition' },
+  { id: 'education', idx: '06', label: 'Education' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={PROFILE.name} />
+    <link rel="canonical" href={`${PROFILE.url}/`} />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Profile" />
+    <link rel="alternate" type="application/json" href="/cv.json" title="JSON Resume" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={`${PROFILE.url}/`} />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+      media="print"
+      onload="this.setAttribute('media','all')"
+    />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
+
+    <script is:inline>
+      (function () {
+        try {
+          var saved = localStorage.getItem('md_theme');
+          if (saved === 'dark' || saved === 'light') {
+            document.documentElement.setAttribute('data-theme', saved);
+          } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+          } else {
+            document.documentElement.setAttribute('data-theme', 'light');
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <div class="page-frame">
+      <header class="top-bar">
+        <div class="top-bar-left">
+          <a class="avatar-link" href="/" aria-label="Marcos Dedeu home">
+            <img
+              class="avatar-img"
+              src="/avatar.jpg"
+              alt="Marcos Dedeu"
+              width="28"
+              height="28"
+              decoding="async"
+            />
+          </a>
+          <nav class="top-nav" aria-label="Sections">
+            {navSections.map((sec, idx) => (
+              <a
+                class={`top-nav-link${idx === 0 ? ' active' : ''}`}
+                href={`#${sec.id}`}
+                data-section={sec.id}
+              >
+                <span class="nav-idx">{sec.idx}</span>
+                <span>{sec.label}</span>
+              </a>
+            ))}
+          </nav>
+        </div>
+
+        <button
+          type="button"
+          class="theme-switch"
+          id="theme-toggle-btn"
+          aria-label="Toggle color theme"
+        >
+          <span class="theme-opt is-active" data-theme-icon="light" aria-hidden="true">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2"></path>
+              <path d="M12 20v2"></path>
+              <path d="m4.93 4.93 1.41 1.41"></path>
+              <path d="m17.66 17.66 1.41 1.41"></path>
+              <path d="M2 12h2"></path>
+              <path d="M20 12h2"></path>
+              <path d="m6.34 17.66-1.41 1.41"></path>
+              <path d="m19.07 4.93-1.41 1.41"></path>
+            </svg>
+          </span>
+          <span class="theme-opt" data-theme-icon="dark" aria-hidden="true">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+          </span>
+        </button>
+      </header>
+
+      <section class="intro-block" aria-label="Profile overview">
+        <div class="intro-meta">
+          <span class="location-tag">{PROFILE.locationLabel}</span>
+          <div class="clock-row" aria-label="Buenos Aires local time">
+            <span class="clock-dot" aria-hidden="true"></span>
+            <span id="bue-clock">BUE --:--:-- ART</span>
+          </div>
+        </div>
+
+        <h1 class="intro-name">{PROFILE.shortName}</h1>
+        <p class="intro-bio">
+          Forward Deployed AI and backend engineer at Google Cloud (M.S. Computer Engineering, ITBA) building production agent systems, LLM evaluation pipelines, and backend infrastructure across GCP and AWS.
+        </p>
+
+        <div class="intro-actions">
+          <div class="intro-links">
+            <a href="/cv.pdf" download="Marcos_Dedeu_CV.pdf">CV PDF</a>
+            <a href={PROFILE.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href={PROFILE.substack} target="_blank" rel="noopener noreferrer">Substack</a>
+            <button
+              type="button"
+              class="email-copy-btn"
+              id="copy-email-btn"
+              data-email={PROFILE.email}
+            >
+              {PROFILE.email}
+            </button>
+          </div>
+
+          <div class="kbd-hint">[1-6] jump  [T] theme  [C] cv</div>
+        </div>
+      </section>
+
+      <main id="main-content">
+        <slot />
+      </main>
+
+      <Footer />
+    </div>
+
+    <script is:inline>
+      (function () {
+        // Segmented icon theme toggle
+        var themeBtn = document.getElementById('theme-toggle-btn');
+        var lightIcon = document.querySelector('[data-theme-icon="light"]');
+        var darkIcon = document.querySelector('[data-theme-icon="dark"]');
+
+        function syncThemeState() {
+          var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+          if (lightIcon) lightIcon.classList.toggle('is-active', !isDark);
+          if (darkIcon) darkIcon.classList.toggle('is-active', isDark);
+          if (themeBtn) {
+            themeBtn.setAttribute('aria-pressed', String(isDark));
+            themeBtn.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+          }
+        }
+
+        function toggleTheme() {
+          var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+          var next = isDark ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          try { localStorage.setItem('md_theme', next); } catch (e) {}
+          syncThemeState();
+        }
+
+        syncThemeState();
+        if (themeBtn) themeBtn.addEventListener('click', toggleTheme);
+
+        // Live Buenos Aires clock
+        var clockEl = document.getElementById('bue-clock');
+        function updateClock() {
+          if (!clockEl) return;
+          try {
+            var now = new Date();
+            var time = now.toLocaleTimeString('en-GB', {
+              timeZone: 'America/Argentina/Buenos_Aires',
+              hour12: false,
+              hour: '2-digit',
+              minute: '2-digit',
+              second: '2-digit',
+            });
+            clockEl.textContent = 'BUE ' + time + ' ART';
+          } catch (e) {}
+        }
+        updateClock();
+        setInterval(updateClock, 1000);
+
+        // Copy email handler
+        var copyBtn = document.getElementById('copy-email-btn');
+        if (copyBtn) {
+          var email = copyBtn.getAttribute('data-email') || '';
+          var resetTimer = null;
+          copyBtn.addEventListener('click', function () {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(email).then(function () {
+                copyBtn.textContent = 'Copied email';
+                clearTimeout(resetTimer);
+                resetTimer = setTimeout(function () {
+                  copyBtn.textContent = email;
+                }, 1800);
+              }).catch(function () {
+                window.location.href = 'mailto:' + email;
+              });
+            } else {
+              window.location.href = 'mailto:' + email;
+            }
+          });
+        }
+
+        // Deterministic scrollspy + clean smooth section scroll
+        var navLinks = Array.prototype.slice.call(document.querySelectorAll('.top-nav-link'));
+        var sectionIds = navLinks.map(function (l) { return l.getAttribute('data-section'); });
+        var sections = sectionIds
+          .map(function (id) { return id ? document.getElementById(id) : null; })
+          .filter(Boolean);
+
+        function setActiveSection(activeId) {
+          navLinks.forEach(function (link) {
+            link.classList.toggle('active', link.getAttribute('data-section') === activeId);
+          });
+        }
+
+        function updateScrollspy() {
+          if (!sections.length) return;
+          var nearBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
+          if (nearBottom) {
+            setActiveSection(sections[sections.length - 1].id);
+            return;
+          }
+          var currentId = sections[0].id;
+          for (var i = 0; i < sections.length; i++) {
+            var rect = sections[i].getBoundingClientRect();
+            if (rect.top <= 120) {
+              currentId = sections[i].id;
+            }
+          }
+          setActiveSection(currentId);
+        }
+
+        var ticking = false;
+        window.addEventListener('scroll', function () {
+          if (!ticking) {
+            window.requestAnimationFrame(function () {
+              updateScrollspy();
+              ticking = false;
+            });
+            ticking = true;
+          }
+        }, { passive: true });
+        updateScrollspy();
+
+        function scrollToSection(id) {
+          var target = id && document.getElementById(id);
+          if (!target) return;
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          setActiveSection(id);
+          if (history && history.replaceState) {
+            history.replaceState(null, '', '#' + id);
+          }
+        }
+
+        navLinks.forEach(function (link) {
+          link.addEventListener('click', function (e) {
+            var id = link.getAttribute('data-section');
+            if (id) {
+              e.preventDefault();
+              scrollToSection(id);
+            }
+          });
+        });
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function (e) {
+          if (e.metaKey || e.ctrlKey || e.altKey) return;
+          var tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+          if (tag === 'input' || tag === 'textarea' || (e.target && e.target.isContentEditable)) return;
+          var key = e.key.toLowerCase();
+          if (key >= '1' && key <= '6') {
+            var targetId = sectionIds[Number(key) - 1];
+            scrollToSection(targetId);
+          } else if (key === 't') {
+            toggleTheme();
+          } else if (key === 'c') {
+            window.open('/cv.pdf', '_blank', 'noopener');
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

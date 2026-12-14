@@ -1,0 +1,59 @@
+# Marcos Diego Dedeu
+
+> Forward Deployed AI Engineer | Backend Software Engineer
+> Location: Buenos Aires, Argentina (UTC-3, US-East overlap) | Remote
+> Contact: dedeumarcos@gmail.com | +54 9 11 2481 9384
+> Web: https://marcosdedeu.com.ar
+> LinkedIn: https://www.linkedin.com/in/marcosdedeu
+> GitHub: https://github.com/mdedeu
+> Resume JSON: https://marcosdedeu.com.ar/cv.json
+> Resume PDF: https://marcosdedeu.com.ar/cv.pdf
+
+## Summary
+Forward Deployed AI & Backend Engineer at Google Cloud (M.S. in Computer Engineering, ITBA) building production backend systems, enterprise AI agent platforms, LLM evaluation pipelines, and cloud infrastructure across GCP and AWS.
+
+## Experience
+
+### Google | Application Modernization Engineer (Forward Deployed AI) (Dec 2024 - Present)
+- Regulated Agent Platform (Insurance): Built and shipped production compliance guardrails and observability for a Google ADK and Vertex AI agent fleet using Cloud DLP, Model Armor, Redis, LRU caching, and a regex fallback; cut audit-log PII leaks from 73 to 0, halved guardrail latency (9.3s to 4.6s), wired 100% span/tool/session BigQuery auditability, and automated triage of 2,100+ security alerts.
+- Clinical AI Evaluation & Rollout (US Healthcare): Built an asynchronous Cloud Run LLM evaluation pipeline serving as the release quality baseline for a clinical audio workflow used in production by 8K clinicians (validating 93% relevancy and 83% correctness across 36 pilot clinicians); stabilized a slipped UAT rollout via issue taxonomy, branch protection, peer review gates, and Phase 1 scope governance.
+- LLM Caching & Agent Architecture (Telco): Built and benchmarked (pre-production) a two-layer Google ADK and Vertex AI caching stack pairing Apigee AI Gateway semantic caching (sub-150ms FAQ bypass, cosine >= 0.95 with metadata filters blocking negation and numeric collisions) with KV prefix caching, plus LiteLLM multi-provider routing (Gemini, OpenAI) and Cloud SQL (PostgreSQL) scaling.
+- AI Code Migration (US Banking): Built a custom Gemini code-migration pipeline for a US bank migrating 800K+ lines of legacy enterprise code to Java beyond automated tool limits, informing Google Cloud migration product roadmaps.
+- Agent Delivery Tooling (Cross-Engagement): Authored reusable Python and TypeScript spec-driven agent repository templates, MCP data-source connectors for RAG and LangGraph/ADK workflows, and deterministic sub-30s GitHub Actions static quality gates (AST, security, Terraform IaC) adopted across enterprise delivery teams.
+
+### The Network (early-stage startup) | Backend Engineer (Sep 2022 - Dec 2024)
+- Sole backend engineer owning application architecture, Jenkins CI/CD pipelines, and AWS infrastructure (ECS, Docker, API Gateway, SNS, SQS) for a people-search platform across all layers outside the frontend.
+- Built and maintained 3 production REST APIs and ingestion adapters in Python (FastAPI) and TypeScript/Node.js (Express), using SNS and SQS event-driven pipelines to sync and normalize external data across MongoDB and Neo4j.
+- Built and operated a Python multi-source scraping, multi-API fan-out, and rate-limited batch-window search engine on AWS handling 200K+ weekly queries (cutting manual ops workflows by 50%), paired with an AWS Bedrock data-enrichment pipeline.
+
+### Servicios Computables | Full Stack Engineer (Oct 2020 - Feb 2022)
+- Rewrote and stabilized 10+ production web modules in JavaScript, PHP, and MySQL for 1,000+ daily users, resolving critical reliability bugs and cutting user complaints by 40%.
+
+## Selected GitHub Projects
+- x64 Operating System (PURE-OS): https://github.com/mdedeu/PURE-OS (C, x64 Assembly, Kernel, QEMU)
+- RFC 1928 SOCKS5 Proxy Server: https://github.com/mdedeu/socks5-proxy (C, POSIX Sockets, RFC 1928)
+- Flex/Bison Compiler: https://github.com/mdedeu/TP-TLA (C, Flex, Bison, CMake)
+- Cloud Restaurant Booking System: https://github.com/mdedeu/cloud-booktable (TypeScript, Terraform, Cloud IaC)
+- P2P Cryptocurrency Marketplace: https://github.com/mdedeu/paw-2022a-01 (Java, React, PostgreSQL)
+- EntrenApp Web & Mobile Platform: https://github.com/mdedeu/entrenapp (Vue, JavaScript, Mobile & Web)
+
+## Skills
+- AI & Agent Systems: Vertex AI, Gemini, Google ADK, OpenAI, AWS Bedrock, LangGraph, LiteLLM, MCP, Model Armor, LLM Evaluation Pipelines, KV & Semantic Caching, RAG
+- Languages & Backend: Python (FastAPI), TypeScript, Node.js (Express), Java, SQL, Event-Driven Pipelines, REST APIs
+- Cloud, Data & Security: Google Cloud (Cloud Run, BigQuery, Cloud SQL, Cloud DLP, Apigee), AWS (ECS, API Gateway, SNS, SQS), Terraform, Docker, MongoDB, Neo4j, PostgreSQL, Redis, MySQL, GitHub Actions, Jenkins
+
+## Certifications
+- Google Cloud Professional Agentic Architect
+- Google Cloud Professional Machine Learning Engineer
+- Google Cloud Professional Cloud Security Engineer
+- Google Cloud Professional Cloud Architect
+
+## Education
+- Master in Computer Engineering, Instituto Tecnologico de Buenos Aires (ITBA) (Feb 2023 - Jun 2025)
+- B.S. in Computer Science, Instituto Tecnologico de Buenos Aires (ITBA) (Aug 2018 - Feb 2023)
+
+## Recognition & Leadership
+- Google Global Hackathon Winner (2026, selected from 1,400+ projects across ~5,400 participants)
+- Google Cloud Next '26 Speaker
+- Dev&Think Hackathon Winner
+- Student Director, ITBA IEEE Computer Society (2022 - 2023): led 100+ attendee hackathon raising $10K in sponsorships and produced 50+ hours of technical workshops

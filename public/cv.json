@@ -1,0 +1,234 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
+  "basics": {
+    "name": "Marcos Diego Dedeu",
+    "label": "Forward Deployed AI Engineer | Backend Software Engineer",
+    "email": "dedeumarcos@gmail.com",
+    "phone": "+54 9 11 2481 9384",
+    "url": "https://marcosdedeu.com.ar",
+    "summary": "Forward Deployed AI & Backend Engineer at Google Cloud (M.S. in Computer Engineering, ITBA) building production backend systems, enterprise AI agent platforms, LLM evaluation pipelines, and cloud infrastructure across GCP and AWS.",
+    "location": {
+      "city": "Buenos Aires",
+      "countryCode": "AR",
+      "region": "Buenos Aires (UTC-3, US-East overlap)"
+    },
+    "profiles": [
+      {
+        "network": "LinkedIn",
+        "username": "marcosdedeu",
+        "url": "https://www.linkedin.com/in/marcosdedeu"
+      },
+      {
+        "network": "GitHub",
+        "username": "mdedeu",
+        "url": "https://github.com/mdedeu"
+      },
+      {
+        "network": "Substack",
+        "username": "marcosdedeu",
+        "url": "https://marcosdedeu.substack.com"
+      }
+    ]
+  },
+  "work": [
+    {
+      "name": "Google",
+      "position": "Application Modernization Engineer (Forward Deployed AI)",
+      "url": "https://cloud.google.com",
+      "startDate": "2024-12",
+      "summary": "Production AI agent platforms, LLM evaluation pipelines, two-layer inference caching, automated security guardrails, and legacy code migration.",
+      "highlights": [
+        "Regulated Agent Platform (Insurance): Built and shipped production compliance guardrails and observability for a Google ADK and Vertex AI agent fleet using Cloud DLP, Model Armor, Redis, LRU caching, and a regex fallback; cut audit-log PII leaks from 73 to 0, halved guardrail latency (9.3s to 4.6s), wired 100% span/tool/session BigQuery auditability, and automated triage of 2,100+ security alerts.",
+        "Clinical AI Evaluation & Rollout (US Healthcare): Built an asynchronous Cloud Run LLM evaluation pipeline serving as the release quality baseline for a clinical audio workflow used in production by 8K clinicians (validating 93% relevancy and 83% correctness across 36 pilot clinicians); stabilized a slipped UAT rollout via issue taxonomy, branch protection, peer review gates, and Phase 1 scope governance.",
+        "LLM Caching & Agent Architecture (Telco): Built and benchmarked (pre-production) a two-layer Google ADK and Vertex AI caching stack pairing Apigee AI Gateway semantic caching (sub-150ms FAQ bypass, cosine >= 0.95 with metadata filters blocking negation and numeric collisions) with KV prefix caching, plus LiteLLM multi-provider routing (Gemini, OpenAI) and Cloud SQL (PostgreSQL) scaling.",
+        "AI Code Migration (US Banking): Built a custom Gemini code-migration pipeline for a US bank migrating 800K+ lines of legacy enterprise code to Java beyond automated tool limits, informing Google Cloud migration product roadmaps.",
+        "Agent Delivery Tooling (Cross-Engagement): Authored reusable Python and TypeScript spec-driven agent repository templates, MCP data-source connectors for RAG and LangGraph/ADK workflows, and deterministic sub-30s GitHub Actions static quality gates (AST, security, Terraform IaC) adopted across enterprise delivery teams."
+      ]
+    },
+    {
+      "name": "The Network (early-stage startup)",
+      "position": "Backend Engineer",
+      "startDate": "2022-09",
+      "endDate": "2024-12",
+      "highlights": [
+        "Sole backend engineer owning application architecture, Jenkins CI/CD pipelines, and AWS infrastructure (ECS, Docker, API Gateway, SNS, SQS) for a people-search platform across all layers outside the frontend.",
+        "Built and maintained 3 production REST APIs and ingestion adapters in Python (FastAPI) and TypeScript/Node.js (Express), using SNS and SQS event-driven pipelines to sync and normalize external data across MongoDB and Neo4j.",
+        "Built and operated a Python multi-source scraping, multi-API fan-out, and rate-limited batch-window search engine on AWS handling 200K+ weekly queries (cutting manual ops workflows by 50%), paired with an AWS Bedrock data-enrichment pipeline."
+      ]
+    },
+    {
+      "name": "Servicios Computables",
+      "position": "Full Stack Engineer",
+      "startDate": "2020-10",
+      "endDate": "2022-02",
+      "highlights": [
+        "Rewrote and stabilized 10+ production web modules in JavaScript, PHP, and MySQL for 1,000+ daily users, resolving critical reliability bugs and cutting user complaints by 40%."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "x64 Operating System (PURE-OS)",
+      "description": "Custom x64 operating system built from scratch in C and Assembly, featuring a bare-bones kernel, loadable binary modules, memory management, scheduling, and system calls running on QEMU.",
+      "url": "https://github.com/mdedeu/PURE-OS",
+      "keywords": ["C", "x64 Assembly", "Kernel", "QEMU"]
+    },
+    {
+      "name": "RFC 1928 SOCKS5 Proxy Server",
+      "description": "Concurrent SOCKS5 proxy daemon (socks5d) and management client written in C following RFC 1928, supporting authentication, non-blocking socket multiplexing, and TCP relay.",
+      "url": "https://github.com/mdedeu/socks5-proxy",
+      "keywords": ["C", "POSIX Sockets", "RFC 1928", "Networking"]
+    },
+    {
+      "name": "Flex/Bison Compiler",
+      "description": "Custom programming language compiler implemented in C with Flex, Bison, and CMake covering lexical analysis, grammar parsing, semantic checks, and code generation.",
+      "url": "https://github.com/mdedeu/TP-TLA",
+      "keywords": ["C", "Flex", "Bison", "CMake"]
+    },
+    {
+      "name": "Cloud Restaurant Booking System",
+      "description": "Cloud-native restaurant and table reservation backend deployed via Terraform Infrastructure as Code with TypeScript services.",
+      "url": "https://github.com/mdedeu/cloud-booktable",
+      "keywords": ["TypeScript", "Terraform", "Cloud IaC"]
+    },
+    {
+      "name": "P2P Cryptocurrency Marketplace",
+      "description": "Full-stack peer-to-peer cash-to-crypto trading web platform built with a relational database backend and full trade lifecycle workflows.",
+      "url": "https://github.com/mdedeu/paw-2022a-01",
+      "keywords": ["Java", "React", "PostgreSQL", "Web App"]
+    },
+    {
+      "name": "EntrenApp Web & Mobile Platform",
+      "description": "Cross-platform workout and routine tracking application built for web and mobile with synced user training plans.",
+      "url": "https://github.com/mdedeu/entrenapp",
+      "keywords": ["Vue", "JavaScript", "Mobile & Web", "REST APIs"]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Instituto Tecnologico de Buenos Aires (ITBA)",
+      "area": "Computer Engineering",
+      "studyType": "Master",
+      "startDate": "2023-02",
+      "endDate": "2025-06"
+    },
+    {
+      "institution": "Instituto Tecnologico de Buenos Aires (ITBA)",
+      "area": "Computer Science",
+      "studyType": "Bachelor of Science",
+      "startDate": "2018-08",
+      "endDate": "2023-02"
+    }
+  ],
+  "certificates": [
+    {
+      "name": "Google Cloud Professional Agentic Architect",
+      "issuer": "Google Cloud"
+    },
+    {
+      "name": "Google Cloud Professional Machine Learning Engineer",
+      "issuer": "Google Cloud"
+    },
+    {
+      "name": "Google Cloud Professional Cloud Security Engineer",
+      "issuer": "Google Cloud"
+    },
+    {
+      "name": "Google Cloud Professional Cloud Architect",
+      "issuer": "Google Cloud"
+    }
+  ],
+  "awards": [
+    {
+      "title": "Google Global Hackathon Winner (selected from 1,400+ projects, ~5,400 participants)",
+      "date": "2026",
+      "awarder": "Google"
+    },
+    {
+      "title": "Google Cloud Next '26 Speaker",
+      "date": "2026",
+      "awarder": "Google Cloud"
+    },
+    {
+      "title": "Dev&Think Hackathon Winner",
+      "awarder": "Dev&Think"
+    }
+  ],
+  "skills": [
+    {
+      "name": "AI & Agent Systems",
+      "keywords": [
+        "Vertex AI",
+        "Gemini",
+        "Google ADK",
+        "OpenAI",
+        "AWS Bedrock",
+        "LangGraph",
+        "LiteLLM",
+        "MCP",
+        "Model Armor",
+        "LLM Evaluation Pipelines",
+        "KV & Semantic Caching",
+        "RAG"
+      ]
+    },
+    {
+      "name": "Languages & Backend",
+      "keywords": [
+        "Python",
+        "FastAPI",
+        "TypeScript",
+        "Node.js",
+        "Express",
+        "Java",
+        "SQL",
+        "Event-Driven Pipelines",
+        "REST APIs"
+      ]
+    },
+    {
+      "name": "Cloud, Data & Security",
+      "keywords": [
+        "Google Cloud",
+        "Cloud Run",
+        "BigQuery",
+        "Cloud SQL",
+        "Cloud DLP",
+        "Apigee",
+        "AWS (ECS, API Gateway, SNS, SQS)",
+        "Terraform",
+        "Docker",
+        "MongoDB",
+        "Neo4j",
+        "PostgreSQL",
+        "Redis",
+        "MySQL",
+        "GitHub Actions",
+        "Jenkins"
+      ]
+    }
+  ],
+  "languages": [
+    {
+      "language": "Spanish",
+      "fluency": "Native"
+    },
+    {
+      "language": "English",
+      "fluency": "Proficient"
+    },
+    {
+      "language": "French",
+      "fluency": "Intermediate"
+    }
+  ],
+  "volunteer": [
+    {
+      "organization": "ITBA IEEE Computer Society",
+      "position": "Student Director",
+      "startDate": "2022-01",
+      "endDate": "2023-01",
+      "summary": "Led a 100+ attendee hackathon raising $10K in sponsorships and produced 50+ hours of technical workshops."
+    }
+  ]
+}

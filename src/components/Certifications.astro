@@ -1,0 +1,24 @@
+---
+import { CERTIFICATIONS } from '../data/profile';
+---
+
+<section id="certifications" class="canvas-section">
+  <div class="section-head">
+    <div class="section-title-wrap">
+      <span class="sec-num">04</span>
+      <h2 class="sec-name">Certifications</h2>
+    </div>
+    <span class="crosshair" aria-hidden="true">+</span>
+  </div>
+
+  <div class="ledger">
+    {CERTIFICATIONS.map((cert) => (
+      <div class="ledger-row">
+        <div class="ledger-main">
+          <h3 class="ledger-title">{cert.title}</h3>
+        </div>
+        <div class={`ledger-meta${cert.featured ? ' accent' : ''}`}>{cert.meta}</div>
+      </div>
+    ))}
+  </div>
+</section>

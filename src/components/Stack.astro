@@ -1,0 +1,22 @@
+---
+import { STACK } from '../data/profile';
+---
+
+<section id="stack" class="canvas-section">
+  <div class="section-head">
+    <div class="section-title-wrap">
+      <span class="sec-num">03</span>
+      <h2 class="sec-name">Stack</h2>
+    </div>
+    <span class="crosshair" aria-hidden="true">+</span>
+  </div>
+
+  <div class="ledger">
+    {STACK.map((row) => (
+      <div class="stack-row">
+        <div class="stack-cat">{row.category}</div>
+        <div class="stack-items">{row.items}</div>
+      </div>
+    ))}
+  </div>
+</section>
