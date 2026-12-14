@@ -1,0 +1,25 @@
+---
+import { EXPERIENCES } from '../data/profile';
+---
+
+<section id="experience" class="canvas-section">
+  <div class="section-head">
+    <div class="section-title-wrap">
+      <span class="sec-num">01</span>
+      <h2 class="sec-name">Experience</h2>
+    </div>
+    <span class="crosshair" aria-hidden="true">+</span>
+  </div>
+
+  <div class="ledger">
+    {EXPERIENCES.map((exp) => (
+      <div class="ledger-row">
+        <div class="ledger-main">
+          <h3 class="ledger-title">{exp.company}</h3>
+          <p class="ledger-sub">{exp.role}</p>
+        </div>
+        <div class="ledger-meta">{exp.dates}</div>
+      </div>
+    ))}
+  </div>
+</section>
